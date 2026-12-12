@@ -33,9 +33,9 @@
   {
     "objectID": "resume.html",
     "href": "resume.html",
-    "title": "Isaac Newtons’s CV",
+    "title": "Alan Ramirez Manriquez",
     "section": "",
-    "text": "Physicist, Mathematician, Cambridge professor.\n\nisaac@applesdofall.org | My wikipedia page\n\n\n\nStanding on the shoulders of giants\n\n\nLaws of motion, gravitation, minting coins, disliking Robert Hooke\n\n\n\nCooling, power series, optics, alchemy, planetary motions, apples.\n\n\n\n\n1654-1660 The King’s School, Grantham.\nJune 1661 - now Trinity College, Cambridge\n\nSizar\n\n1667 - death Trinity College, Cambridge\n\nFellow\n\n\n\n\n2012 President, Royal Society, London, UK\nAssociate, French Academy of Science, Paris, France\n\n\n\n\n\n\n1669 Newton Sir I, De analysi per æquationes numero terminorum infinitas.\n1669 Lectiones opticæ.\netc. etc. etc.\n\n\n\n2012 Infinitesimal calculus for solutions to physics problems, SMBC patent 001\n\n\n\n\n1600 Royal Mint, London\n\nWarden\nMinted coins\n\n1600 Lucasian professor of Mathematics, Cambridge University"
+    "text": "Data Science Student | Data Analyst\nEmail | LinkedIn | GitHub"
   },
   {
     "objectID": "resume.html#currently",
@@ -47,9 +47,9 @@
   {
     "objectID": "resume.html#education",
     "href": "resume.html#education",
-    "title": "Isaac Newtons’s CV",
-    "section": "",
-    "text": "1654-1660 The King’s School, Grantham.\nJune 1661 - now Trinity College, Cambridge\n\nSizar\n\n1667 - death Trinity College, Cambridge\n\nFellow"
+    "title": "Alan Ramirez Manriquez",
+    "section": "Education",
+    "text": "Education\nB.S. in Data Science — Brigham Young University–Idaho\nExpected graduation: April 2029\n\nGPA: 4.00/4.00\nMinor in Statistics\nAcademic focus on statistical modeling, machine learning, mathematics, and data visualization."
   },
   {
     "objectID": "resume.html#awards",
@@ -363,5 +363,33 @@
       "Story Telling",
       "Project 3"
     ]
+  },
+  {
+    "objectID": "resume.html#certifications",
+    "href": "resume.html#certifications",
+    "title": "Alan Ramirez Manriquez",
+    "section": "Certifications",
+    "text": "Certifications\n\nPython Project for Data Science — IBM (March 2026)\nPython for Data Science, AI & Development — IBM (August 2025)"
+  },
+  {
+    "objectID": "resume.html#work-experience",
+    "href": "resume.html#work-experience",
+    "title": "Alan Ramirez Manriquez",
+    "section": "Work Experience",
+    "text": "Work Experience\n\nData Analyst\nBrigham Young University–Idaho\nJune 2026 – Present\n\nInvestigate data quality issues and resolve discrepancies across multiple institutional data sources.\nQuery relational databases using SQL to extract, clean, and validate data.\nConduct statistical analyses to identify trends, compare experimental outcomes, and support data-driven decision-making.\nProvide analytical insights to help faculty improve coursework.\n\n\n\nMath Department Secretary\nBrigham Young University–Idaho\nApril 2026 – June 2026\n\nManaged administrative processes and responded to inquiries from students and faculty.\nProvided technical and administrative support to faculty members.\nAssisted with the organization of educational resources and academic activities.\n\n\n\nMath Tutor\nMath Study Center — Brigham Young University–Idaho\nJanuary 2026 – June 2026\n\nExplained complex calculus and statistics concepts through clear, practical examples.\nConducted personalized tutoring sessions to improve students’ understanding and problem-solving skills.\nHelped students develop confidence and strengthen their mathematical reasoning."
+  },
+  {
+    "objectID": "resume.html#personal-projects",
+    "href": "resume.html#personal-projects",
+    "title": "Alan Ramirez Manriquez",
+    "section": "Personal Projects",
+    "text": "Personal Projects\n\nAcademic Performance Analysis\nPython, pandas, Matplotlib, Lets-Plot\n\nAnalyzed academic and lifestyle data to identify key predictors of student GPA, including ACT scores and study hours.\nDeveloped a multiple linear regression model explaining approximately 10% of the variation in student GPA.\nEstimated the relationship between sleep duration, study hours, and academic performance.\nCompared random forest, linear regression, and baseline models, finding that simpler linear models provided better predictive performance and interpretability for this dataset.\n\n\n\nPizza Restaurant Database & Sales Analysis\nSQL, MySQL\n\nQueried a normalized relational database to evaluate sales performance, customer orders, and product demand.\nDeveloped advanced SQL queries using common table expressions (CTEs) and window functions.\nIdentified top-performing products, revenue trends, and cumulative sales totals."
+  },
+  {
+    "objectID": "resume.html#skills-qualifications",
+    "href": "resume.html#skills-qualifications",
+    "title": "Alan Ramirez Manriquez",
+    "section": "Skills & Qualifications",
+    "text": "Skills & Qualifications\n\nProgramming: Python (pandas, NumPy, scikit-learn), R, SQL, C++.\nMathematics and Statistics: Calculus, linear algebra, probability, statistical inference, and regression analysis.\nData Analysis and Machine Learning: Data preprocessing, exploratory data analysis, statistical modeling, and predictive modeling.\nData Visualization and Reporting: ggplot2, Matplotlib, Power BI, Quarto, and Markdown.\nDatabases: MySQL, relational databases, joins, CTEs, and window functions.\nVersion Control: Git and GitHub.\nProfessional Skills: Attention to detail, collaborative problem-solving, and data storytelling.\nLanguages: Spanish (native), English, French, and Haitian Creole."
   }
 ]

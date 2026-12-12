@@ -1,87 +1,91 @@
 ---
 layout: cv
-title: Isaac Newtons's CV
+title: Alan Ramirez Manriquez
 ---
-# Isaac Newton
-Physicist, Mathematician, Cambridge professor.
 
-<div id="webaddress">
-<a href="isaac@applesdofall.org">isaac@applesdofall.org</a>
-| <a href="http://en.wikipedia.org/wiki/Isaac_Newton">My wikipedia page</a>
-</div>
+Data Science Student | Data Analyst
 
+[Email](mailto:ram25002@byui.edu) | [LinkedIn](https://www.linkedin.com/in/alan-ramirez-manriquez-554433345/) | [GitHub](https://github.com/potrillorm)
 
-## Currently
-
-Standing on the shoulders of giants
-
-### Specialized in
-
-Laws of motion, gravitation, minting coins, disliking [Robert Hooke](http://en.wikipedia.org/wiki/Robert_Hooke)
-
-
-### Research interests
-
-Cooling, power series, optics, alchemy, planetary motions, apples.
-
+---
 
 ## Education
 
-`1654-1660`
-__The King's School, Grantham.__
+**B.S. in Data Science — Brigham Young University–Idaho**
 
-`June 1661 - now`
-__Trinity College, Cambridge__
+*Expected graduation: April 2029*
 
-- Sizar
+- GPA: 4.00/4.00
+- Minor in Statistics
+- Academic focus on statistical modeling, machine learning, mathematics, and data visualization.
 
-`1667 - death`
-__Trinity College, Cambridge__
+## Certifications
 
-- Fellow
+- **Python Project for Data Science** — IBM (March 2026)
+- **Python for Data Science, AI & Development** — IBM (August 2025)
 
+## Work Experience
 
+### Data Analyst
 
-## Awards
+**Brigham Young University–Idaho**
 
-`2012`
-President, *Royal Society*, London, UK
+*June 2026 – Present*
 
-Associate, *French Academy of Science*, Paris, France
+- Investigate data quality issues and resolve discrepancies across multiple institutional data sources.
+- Query relational databases using SQL to extract, clean, and validate data.
+- Conduct statistical analyses to identify trends, compare experimental outcomes, and support data-driven decision-making.
+- Provide analytical insights to help faculty improve coursework.
 
+### Math Department Secretary
 
+**Brigham Young University–Idaho**
 
-## Publications
+*April 2026 – June 2026*
 
-<!-- A list is also available [online](http://scholar.google.co.uk/citations?user=LTOTl0YAAAAJ) -->
+- Managed administrative processes and responded to inquiries from students and faculty.
+- Provided technical and administrative support to faculty members.
+- Assisted with the organization of educational resources and academic activities.
 
-### Journals
+### Math Tutor
 
-`1669`
-Newton Sir I, De analysi per æquationes numero terminorum infinitas. 
+**Math Study Center — Brigham Young University–Idaho**
 
-`1669`
-Lectiones opticæ.
+*January 2026 – June 2026*
 
-etc. etc. etc.
+- Explained complex calculus and statistics concepts through clear, practical examples.
+- Conducted personalized tutoring sessions to improve students' understanding and problem-solving skills.
+- Helped students develop confidence and strengthen their mathematical reasoning.
 
-### Patents
+## Personal Projects
 
-`2012`
-Infinitesimal calculus for solutions to physics problems, [SMBC](http://www.techdirt.com/articles/20121011/09312820678/if-patents-had-been-around-time-newton.shtml) patent 001
+### [Academic Performance Analysis](https://github.com/potrillorm/GPA_report)
 
+*Python, pandas, Matplotlib, Lets-Plot*
 
-## Occupation
+- Analyzed academic and lifestyle data to identify key predictors of student GPA, including ACT scores and study hours.
+- Developed a multiple linear regression model explaining approximately 10% of the variation in student GPA.
+- Estimated the relationship between sleep duration, study hours, and academic performance.
+- Compared random forest, linear regression, and baseline models, finding that simpler linear models provided better predictive performance and interpretability for this dataset.
 
-`1600`
-__Royal Mint__, London
+### [Pizza Restaurant Database & Sales Analysis](https://github.com/potrillorm/Pizza_sql)
 
-- Warden
-- Minted coins
+*SQL, MySQL*
 
-`1600`
-__Lucasian professor of Mathematics__, Cambridge University
+- Queried a normalized relational database to evaluate sales performance, customer orders, and product demand.
+- Developed advanced SQL queries using common table expressions (CTEs) and window functions.
+- Identified top-performing products, revenue trends, and cumulative sales totals.
 
+## Skills & Qualifications
+
+- **Programming:** Python (pandas, NumPy, scikit-learn), R, SQL, C++.
+- **Mathematics and Statistics:** Calculus, linear algebra, probability, statistical inference, and regression analysis.
+- **Data Analysis and Machine Learning:** Data preprocessing, exploratory data analysis, statistical modeling, and predictive modeling.
+- **Data Visualization and Reporting:** ggplot2, Matplotlib, Power BI, Quarto, and Markdown.
+- **Databases:** MySQL, relational databases, joins, CTEs, and window functions.
+- **Version Control:** Git and GitHub.
+- **Professional Skills:** Attention to detail, collaborative problem-solving, and data storytelling.
+- **Languages:** Spanish (native), English, French, and Haitian Creole.
 
 
 <!-- ### Footer
