@@ -1,7 +1,7 @@
 ---
-title: "Client Report - [Insert Project Title]"
-subtitle: "Course DS 250"
-author: "[STUDENT NAME]"
+title: "Where Do the Bikes Go?"
+subtitle: "A Spatial and Temporal Analysis of Capital Bikeshare"
+author: "Alan Ramirez Manirquez"
 format:
   html:
     self-contained: true
@@ -25,4 +25,933 @@ execute:
     
 ---
 
-### Paste in a template
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(
+  echo = TRUE,
+  warning = FALSE,
+  message = FALSE,
+  fig.align = "center",
+  out.width = "100%"
+)
+```
+
+# Introduction 
+
+Bicycles have long been an important means of transportation, becoming a preferred option for many people who want to reach their destinations quickly, particularly in urban areas. As a result, many cities have implemented bike-sharing stations to facilitate mobility between different destinations.
+
+In this analysis, we will use data from Capital Bikeshare to identify travel patterns and explore opportunities to improve its services in Washington, D.C. To identify potential areas for improvement and better meet the needs of riders, we will focus on the following research question.
+
+## Research Question 
+
+**Which Capital Bikeshare stations consistently lose bicycles during weekday mornings and regain them in the evening, and what are the most frequent station-to-station connections associated with this pattern?**
+
+
+Objective: Identify stations that could benefit from bicycled redistribution and investigate the geographical patterns behind these imbalances. 
+
+## Data Source and Data Wrangling
+
+The data was collected from [Capital Bikeshare website](https://capitalbikeshare.com/system-data), this is from the month of September 2026. 
+
+To facilitate the analysis of bicycle usage I will read the data and create some features that will help for the summaries. I saved the data using in a RDS file for more analysis in the future. 
+
+```{r, message=FALSE, warning=FALSE, results='hide'}
+library(tidyverse)
+library(leaflet)
+library(lubridate)
+
+url <- "https://s3.amazonaws.com/capitalbikeshare-data/202609-capitalbikeshare-tripdata.zip"
+
+folder <- tempdir()
+zip_file <- file.path(folder, "capital.zip")
+
+download.file(url, zip_file, mode = "wb")
+
+unzip(zip_file, exdir = folder)
+
+files <- list.files(folder, pattern = "\\.csv$",
+                    full.names = TRUE, recursive = TRUE)
+
+capital <- read_csv(files[1],locale = locale(tz = "America/New_York"))
+
+dir.create('data', showWarnings = FALSE)
+saveRDS(capital, "data/capital.rds")
+
+df <- readRDS("data/capital.rds")
+
+
+bikes <- df |>
+  mutate(
+    date = as_date(started_at, tz = "America/New_York"),
+    start_hour = hour(started_at),
+    end_hour = hour(ended_at),
+    day = wday(started_at, label = TRUE),
+    day_type = if_else(
+      wday(started_at) %in% c(1, 7),
+      "Weekend",
+      "Weekday"
+    )
+  )
+
+```
+
+# When does Washington Ride?
+
+In this section we are going to see what are the time trneds for the rides in a day. I am going to calculate the average instead of the total, this because there is a difference in the number of weekdays in september.
+
+## Weekdays and Weekend Travel Patterns
+
+```{r}
+hourly_trips <- bikes |>
+  count(date, start_hour, name = "trips") |>
+  
+  # includes the entries with no values. with 0
+  complete(
+  date,
+  start_hour = 0:23,
+  fill = list(trips = 0)
+  ) |>
+  
+  mutate(
+    day_type = if_else(
+      wday(date) %in% c(1, 7),
+      "Weekend",
+      "Weekday"
+    )
+  ) |>
+  
+  group_by(day_type, start_hour) |>
+  summarise(
+    avg_trips = mean(trips),
+    .groups = "drop"
+  )
+
+
+ggplot(hourly_trips, aes(x = start_hour, y = avg_trips, color = day_type)) +
+
+  geom_line() +
+  geom_point() +
+
+  scale_x_continuous(
+    breaks = seq(0, 22, 2)
+  ) +
+
+  scale_y_continuous(
+    labels = scales::comma
+  ) +
+
+  scale_color_manual(
+    values = c(
+      "Weekday" = "#197278",
+      "Weekend" = "#C44536"
+    )
+  ) +
+
+  labs(
+    title = "When does Washington ride?",
+    subtitle = "Average hourly bicycle departures, September 2026",
+    x = "Hour of the day",
+    y = "Average number of departures",
+    color = NULL,
+    caption = "Source: Capital Bikeshare"
+  ) +
+
+  theme_minimal() +
+  
+  theme(
+    legend.position = "top",
+    plot.title = element_text(
+      face = "bold",
+      size = 18
+    )
+  )
+
+```
+
+By looking at the graph we can notice that there is two peaks in the weeks days at 8 am and at 17 pm, so in the following analysis we will be using this two peaks. This suggest that people are using the bicycles from Capital Bikeshare to transport to their jobs during the morning and afternoon rush hours. 
+
+In addition, we can also identify a curve for the average in departures per hour on the weekend. My hypothesis for this curve could be people visiting the city and not for work, that couls explain why is more consistent during the afternoon.  
+
+# Where Do the Bicycles Go?
+
+To show where do the bicycles go, I am going to represent the net change in bicycles at each station. To create this feature we are going the net using: 
+
+$$
+T_i = A_i - D_i
+$$
+
+Where $A_i$ represents the arrivals at station $i$, and $D_i$ are departures from station $i$. The result can show tree possible outcomes: when $T_i$ is less than 0 means more bicycles leave than arrive, when $F_i$ is more than 0 means that there are more bicycles arrive than leave, And when $F_i$ equals 0, there is a balanced bicycle flow.
+
+Additionally, we will calculate the total activity with the function:
+
+$$
+Ta_i = A_i + D_i
+$$
+
+Where instead of being a differentiation, is an addition with all the trafic of bikes.
+
+## Measuring Station Imbalances 
+
+```{r}
+departures <- bikes |>
+  select(
+    station_id = start_station_id,
+    started_at,
+    start_hour
+  ) |>
+  mutate(
+  period = case_when(
+    start_hour %in% 7:9 ~ "Morning",
+    start_hour %in% 16:18 ~ "Evening",
+    TRUE ~ "Other"
+  )
+) |>
+  filter(
+    wday(started_at) %in% 2:6,
+    period != "Other",
+    !is.na(station_id),
+    station_id != ""
+  ) |>
+  group_by(station_id, period) |>
+  summarise(
+    departures = n(),
+    .groups = "drop"
+  )
+
+
+arrivals <- bikes |>
+  select(
+    station_id = end_station_id,
+    ended_at,
+    end_hour
+  ) |>
+  mutate(
+  period = case_when(
+    end_hour %in% 7:9 ~ "Morning",
+    end_hour %in% 16:18 ~ "Evening",
+    TRUE ~ "Other"
+  )
+) |>
+  filter(
+    wday(ended_at) %in% 2:6,
+    month(ended_at) == 9,
+    year(ended_at) == 2026,
+    period != "Other",
+    !is.na(station_id),
+    station_id != ""
+  ) |>
+  group_by(station_id, period) |>
+  summarise(
+    arrivals = n(),
+    .groups = "drop"
+  )
+
+
+# join them 
+station_flow <- departures |>
+  full_join(
+    arrivals,
+    by = c("station_id", "period")
+  ) |>
+  mutate(
+    departures = replace_na(departures, 0),
+    arrivals = replace_na(arrivals, 0),
+    net_flow = arrivals - departures,
+    total_activity = arrivals + departures
+  )
+
+
+# get the coordinates
+stations <- bikes |>
+  select(
+    station_id = start_station_id,
+    station_name = start_station_name,
+    lat = start_lat,
+    lon = start_lng
+  ) |>
+  group_by(station_id) |>
+  summarise(
+    station_name = first(station_name, na_rm = TRUE),
+    lat = median(lat),
+    lon = median(lon),
+    .groups = "drop"
+  )
+
+
+
+station_flow <- station_flow |>
+  left_join(stations, by = "station_id") |>
+  mutate(
+    flow_color = case_when(
+      net_flow < 0 ~ "#D64045",
+      net_flow > 0 ~ "#247BA0",
+      TRUE ~ "#999999"
+    ),
+    radius = 3 + sqrt(abs(net_flow)) * 0.6
+  )
+
+```
+
+Now we can represent this values in an interactive map using `leaflet()`, I will add all the summaries in each station.
+
+```{r}
+morning <- station_flow |>
+  filter(period == "Morning",
+         !is.na(lat), !is.na(lon))
+
+evening <- station_flow |>
+  filter(period == "Evening",
+         !is.na(lat), !is.na(lon))
+
+
+leaflet() |>
+
+  addTiles() |>
+
+  setView(
+    lng = -77.0369,
+    lat = 38.9072,
+    zoom = 13
+  ) |>
+
+  #  mornign option
+  addCircleMarkers(
+    data = morning,
+    lng = ~lon,
+    lat = ~lat,
+    radius = ~radius,
+    fillColor = ~flow_color,
+    fillOpacity = 0.8,
+    color = "white",
+    weight = 1,
+    group = "Morning",
+
+    label = ~station_name,
+
+    popup = ~paste0(
+      "<b>", station_name, "</b><br>",
+      "Period: Morning<br>",
+      "Departures: ", departures, "<br>",
+      "Arrivals: ", arrivals, "<br>",
+      "<b>Net Flow: ", net_flow, "</b><br>",
+      "Total Activity: ", total_activity
+    )
+  ) |>
+
+  # evening 
+  addCircleMarkers(
+    data = evening,
+    lng = ~lon,
+    lat = ~lat,
+    radius = ~radius,
+    fillColor = ~flow_color,
+    fillOpacity = 0.8,
+    color = "white",
+    weight = 1,
+    group = "Evening",
+
+    label = ~station_name,
+
+    popup = ~paste0(
+      "<b>", station_name, "</b><br>",
+      "Period: Evening<br>",
+      "Departures: ", departures, "<br>",
+      "Arrivals: ", arrivals, "<br>",
+      "<b>Net Flow: ", net_flow, "</b><br>",
+      "Total Activity: ", total_activity
+    )
+  ) |>
+
+  # selector for the time (period)
+  addLayersControl(
+    baseGroups = c("Morning", "Evening"),
+    options = layersControlOptions(
+      collapsed = FALSE
+    )
+  ) |>
+
+  hideGroup("Evening") |>
+
+  #legend
+  addLegend(
+    position = "bottomright",
+    colors = c("#D64045", "#247BA0", "#999999"),
+    labels = c(
+      "Net Bicycle Loss",
+      "Net Bicycle Gain",
+      "Balanced"
+    ),
+    title = "Net Bicycle Flow",
+    opacity = 0.9
+  )
+```
+
+Here we can observe the geographical pattern of the net bicycle flow throughout the Washington, D.C. metropolitan area. 
+
+During the morning we can see that there is a large consecrations on the northern part of the city experience a net bicycle loss while the stations located in downtown experience a net bicycle gain. This partner appears to reverse during the evening. when several downtown stations experience a net bicycle loss and stations in the northerner part of the city regain bicycles. 
+
+This behavior suffer that people may be using bicycles as a means of transportation to commute downton in the morning and return to residential areas in the evening as we saw it in the previous graph. 
+
+Another observation is that I cannot identify a single station that clearly dominates the imbalance. Instead, the pattern appears to be distributed across several geographically concentrated groups of stations. 
+
+These findings suffer that Capital Bikeshare could benefit from monitoring bicycle availability in northern neighborhoods before the morning rush hour and downtown before the evening rush hour. To determine which stations consistently experience these imbalances, a more detailed analysis of daily bicycle movements is necessary.
+
+# Which Stations Need Attention? 
+
+Although the previous visualization helped identify geographical patterns in bicycle distributions, it does not indicate how frequently individual stations experience these imbalances.  For example, two stations could experience the same accumulated net bicycle loss throughout the month. However, one station might experience small losses every day.
+
+To identify between these situations, I will calculate the percentage of weekdays on which each station experiences a net bicycle loss during the morning and a net bicycle gain during the evening. In other words, we can represent this percentage as:
+
+$$
+C_i = \frac{P_i}{N_i} \times 100
+$$
+
+where $C_i$ re[resents the constancy percentage of station $i$. $P_i$ represents the number of weekdays with both a morning loss and an evening gain. Finally $N_i$ represents the total number of weekdays. 
+
+In this graph I will show both dimensions where we compare the consistency of the losses and the average losses  in a scatter-plot, we will show the delimiters and with this treshold, identify potential priorities for further investigation. 
+
+For now we are going to use a value of 80% consistency (for example 18 of the 22 weekdays) and 10 bicycles (the station loses an average of a least 10 bicycles during the morning)
+
+```{r}
+
+#departures
+departures <- bikes |>
+  select(
+    station_id = start_station_id,
+    date,
+    started_at,
+    start_hour
+  ) |>
+  mutate(
+    period = case_when(
+      start_hour %in% 7:9 ~ "Morning",
+      start_hour %in% 16:18 ~ "Evening",
+      TRUE ~ "Other"
+    )
+  ) |>
+  filter(
+   wday(started_at) %in% 2:6,
+  month(date) == 9,
+  year(date) == 2026,
+  period != "Other",
+  !is.na(station_id),
+  station_id != ""
+  ) |>
+  group_by(station_id, date, period) |>
+  summarise(
+    departures = n(),
+    .groups = "drop"
+  )
+
+#arrivals
+arrivals <- bikes |>
+  select(
+    station_id = end_station_id,
+    ended_at,
+    end_hour
+  ) |>
+  mutate(
+    date = as_date(ended_at, tz = "America/New_York"),
+    period = case_when(
+      end_hour %in% 7:9 ~ "Morning",
+      end_hour %in% 16:18 ~ "Evening",
+      TRUE ~ "Other"
+    )
+  ) |>
+  filter(
+    wday(ended_at) %in% 2:6,
+    month(ended_at) == 9,
+    year(ended_at) == 2026,
+    period != "Other",
+    !is.na(station_id),
+    station_id != ""
+  ) |>
+  group_by(station_id, date, period) |>
+  summarise(
+    arrivals = n(),
+    .groups = "drop"
+  )
+
+#join
+
+daily_flow <- departures |>
+  full_join(
+    arrivals,
+    by = c("station_id", "date", "period")
+  ) |>
+  complete(
+    station_id,
+    date,
+    period = c("Morning", "Evening"),
+    fill = list(departures = 0, arrivals = 0)
+  ) |>
+  mutate(
+    net_flow = arrivals - departures,
+    total_activity = arrivals + departures
+  )
+
+station_flow <- daily_flow |>
+  group_by(station_id, period) |>
+  summarise(
+    departures = sum(departures),
+    arrivals = sum(arrivals),
+    net_flow = sum(net_flow),
+    total_activity = sum(total_activity),
+    .groups = "drop"
+  )
+
+
+consistency <- daily_flow |>
+  select(station_id, date, period, net_flow) |>
+  pivot_wider(          #new, gets the morning and the evening columnns with the net flow in them. 
+    names_from = period,
+    values_from = net_flow
+  ) |>
+  group_by(station_id) |>
+  summarise(
+    total_days = n(),
+    pattern_days = sum(Morning < 0 & Evening > 0),
+    consistency_pct = pattern_days / total_days * 100,
+    avg_morning = mean(Morning),
+    avg_evening = mean(Evening),
+    .groups = "drop"
+  ) |>
+  left_join(stations, by = "station_id") |>
+  arrange(desc(consistency_pct), avg_morning)
+
+
+# apply the parameters of consistency and the average loss of bicycles 
+
+# using 80% and 10 bicycles 
+
+station_priority <- consistency |>
+  filter(
+    avg_morning < 0,
+    avg_evening > 0,
+    !is.na(station_name)
+  ) |>
+  mutate(
+    morning_loss = -avg_morning, #negative value for the loss 
+
+    priority = case_when(
+      consistency_pct >= 80 & morning_loss >= 10 ~ "High Priority",
+      TRUE ~ "Other Stations"
+    )
+  )
+
+top_stations <- station_priority |>
+  filter(priority == "High Priority") |>
+  slice_max(
+    order_by = morning_loss,
+    n = 5,
+    with_ties = FALSE
+  )
+
+library(ggrepel)
+
+#visual
+ggplot(station_priority, aes(x = consistency_pct, y = morning_loss)) +
+
+  # stations
+  geom_point(
+    aes(color = priority),
+    size = 3,
+    alpha = 0.7
+  ) +
+  
+  # highlight in the region
+  annotate(
+    "rect",
+    xmin = 80, xmax = 100,
+    ymin = 10, ymax = Inf,
+    fill = "#C44536",
+    alpha = 0.08
+  ) +
+
+  # dashed lines
+  geom_vline(
+    xintercept = 80,
+    linetype = "dashed",
+    color = "gray50"
+  ) +
+
+  geom_hline(
+    yintercept = 10,
+    linetype = "dashed",
+    color = "gray50"
+  ) +
+
+
+  # labels using gg repel
+  geom_text_repel(
+    data = top_stations,
+    aes(label = station_name),
+    size = 3.5,
+    seed = 121, colour = 'black'
+  ) +
+
+  scale_color_manual(
+    values = c(
+      "High Priority" = "#C44536",
+      "Other Stations" = "#197278"
+    )
+  ) +
+
+  scale_x_continuous(
+    limits = c(0, 100),
+    breaks = seq(0, 100, 10),
+    labels = scales::label_percent(scale = 1)
+  ) +
+
+
+  labs(
+    title = "Which stations need attention?",
+    x = "Consistency of morning loss and evening gain",
+    y = "Average morning net bicycle loss",
+    caption = "Source: Capital Bikeshare"
+  ) +
+
+  theme_minimal() +
+
+  theme(
+    legend.position = "top",
+    plot.title = element_text(
+      face = "bold",
+      size = 18
+    ),
+    panel.grid.minor = element_blank()
+  )
+```
+
+Here we can identify 4 different sections in the graph, from 0 to 10 average net loss and 0% to 80% represent lower priority. The section on top of this one (from 10 to 25 and 0% to 80%) show that there some occasional severe losses but without that consistency. The section from the bottom right shows the frequent minor losses, where there a low average of loss but with high frequency. The last and more important is the red section where shows the high priority. This stations are: 
+
+```{r}
+top_stations |> select(station_name, consistency_pct, morning_loss, avg_morning) |> arrange(desc(morning_loss)) |> pander::pander()
+```
+
+From the stations that are in the defined threshold, Columbia & Ontario Rd NW experienced the largest average morning net bicycle loss with approximately 19.5 bicycles per weekday, followed by 13th & D St NE and Lincoln Park / 13th & East Capitol St NE, with average losses of 18.82 and 18.64 bicycles, respectively.
+
+this are the five highest ranked stations experiencing a comined net loss of 88 bicycles during each weekday morning peak period.
+
+With this findings, I suggest that Capital Bikeshare could prioritize monitoring bicycle availability at these stations before the mornign rush hour and evaluate wheter additioanl bicvcycle redistribution is necessary. 
+
+The bicycle loss alone does noty indicat ewhether a station actuallyu runs out of bicycles. Additional information about the stations capacity and bicycle availabilityy would be needed to determine the approiate redistribution stattegy. 
+
+# Understanding Station-to-Station Travel
+
+After identifying the top five stations with the largest average morning bicycle losses among those classified as high priority, I will investigate where these bicycles were going. 
+
+I will identified the most frequent destinations from these stations during the morning and the most frequent origins of incoming trips during the evening. This will help to see if similar connections etween stations occur in opposite directions throughout the day. 
+
+```{r}
+morning_routes <- bikes |>
+  filter(
+    wday(started_at) %in% 2:6,
+    start_hour %in% 7:9,
+    start_station_id %in% top_stations$station_id,
+    start_station_id != end_station_id #important
+  ) |>
+  group_by(start_station_name, end_station_name) |>
+  summarise(
+    total_trips = n(),
+    .groups = "drop"
+  ) |>
+  arrange(desc(total_trips))
+
+evening_routes <- bikes |>
+  filter(
+    wday(ended_at) %in% 2:6,
+    month(ended_at) == 9,
+    year(ended_at) == 2026,
+    end_hour %in% 16:18,
+    end_station_id %in% top_stations$station_id,
+    !is.na(start_station_id),
+    start_station_id != end_station_id
+  ) |>
+  group_by(
+    start_station_name,
+    end_station_name
+  ) |>
+  summarise(
+    total_trips = n(),
+    .groups = "drop"
+  ) |>
+  arrange(desc(total_trips))
+
+#top connections per station
+
+#morning 
+top_morning <- morning_routes |>
+  group_by(start_station_name) |>
+  slice_max(
+    order_by = total_trips,
+    n = 3,
+    with_ties = FALSE
+  ) |>
+  ungroup()
+
+#evening 
+top_evening <- evening_routes |>
+  group_by(end_station_name) |>
+  slice_max(
+    order_by = total_trips,
+    n = 3,
+    with_ties = FALSE
+  ) |>
+  ungroup()
+
+top_morning |> pander::pander()
+
+top_evening |> pander::pander()
+```
+
+In this two charts we represent the morning departures and evening returns. We can notice that Lincoln Park to eastern market metro, Maryland Ave to Union station, and Maryland Ave to Eastern Market metro, are similarity between morning departures and evening returns. This could modify our original hypothesis, people might be using bicycles to connect to their neighborhoods with public transportation, rather than riding directly to work. 
+
+```{r, fig.width=10, fig.height=10}
+route_comparison <- morning_routes |>
+  rename(
+    station = start_station_name,
+    destination = end_station_name,
+    Morning = total_trips
+  ) |>
+  full_join(
+    evening_routes |>
+      rename(
+        station = end_station_name,
+        destination = start_station_name,
+        Evening = total_trips
+      ),
+    by = c("station", "destination")
+  ) |>
+  mutate(
+    total = Morning + Evening
+  ) |>
+  group_by(station) |>
+  slice_max(
+    order_by = total,
+    n = 3,
+    with_ties = FALSE
+  ) |>
+  ungroup()
+
+route_plot <- route_comparison |>
+  pivot_longer( #the period names as columns with the trips as values 
+    cols = c(Morning, Evening),
+    names_to = "period",
+    values_to = "trips"
+  )
+
+ggplot(route_plot,
+       aes(x = trips, y = reorder(destination, total), fill = period)) +
+
+  geom_col(
+    position = "dodge",
+    width = 0.75
+  ) +
+
+  geom_text(
+    aes(label = trips),
+    position = position_dodge(width = 0.75),
+    hjust = -0.2,
+    size = 3
+  ) +
+
+  facet_wrap(
+    ~station,
+    scales = "free_y",
+    ncol = 1
+  ) +
+
+  scale_fill_manual(
+    values = c(
+      "Morning" = "#197278",
+      "Evening" = "#C44536"
+    ),
+    breaks = c("Morning", "Evening"),
+    labels = c(
+      "Morning departures",
+      "Evening returns"
+    )
+  ) +
+
+
+  labs(
+    title = "Where do the bicycles go?",
+    x = "Number of trips",
+    y = NULL,
+    fill = NULL,
+    caption = "Source: Capital Bikeshare"
+  ) +
+
+  theme_minimal() +
+
+  theme(
+    legend.position = "top",
+    plot.title = element_text(
+      face = "bold",
+      size = 18
+    ),
+    strip.text = element_text(
+      face = "bold",
+      size = 11
+    ),
+    panel.grid.major.y = element_blank(),
+    panel.grid.minor = element_blank()
+  )
+```
+
+From this last visualization we can see the relationship between three of the five priority stations and two major public transportation hubs, Columbus Circle / Union Station and Eastern Market Metro. 
+
+I want to focus on Lincoln Park that recorded 122 morning departures to Eastern Market metro and 120 evening arrivals from the same location. Similarly Maryland Ave & E St NE recorded 98 morning departures toward Union Station and 95 evening arrivals from it. These three priority stations and the two transportation hub, there were 499 morning departures and 490 evening arrivals during September. 
+
+This suggest that Capital Bikeshare may complement public transportation by helping individuals travel between residential neighborhoods and transportation hubs. 
+
+Another thing that we notice from the graph is that Columbia & Ontario Rd NW and Lamont & Mt Pleasant NW show a different pattern where despite of having the largest average morning net bicycle loss in the previous analysis, its most frequent morning destination recorded only 23 trips. This suggest that the traffic from this stations may be distributed across a wider number of destinations rather than a concentrated hub. 
+
+# Recommendations 
+
+I recommend that Capital Bikeshare prioritize bicycle availability and redistribution during weekday peak hours, between 7 am and 10 am and between 4 pm to 7 pm. With this I want to add some general recommendations that could improve the traffic of bicycles throughout the network.
+
+The first one will be prioritize and monitor the high imbalance stations, where its important to monitor bicycle availability at the five highest ranked stations identified in this analysis that shows an average net loss off 88 bicycles during weekday morning. 
+
+Secondly I would evaluate the bicycle redistribution strategies, this could be increasing bicycle availability at stations with big losses.
+
+The last one will be evaluate the stations capacity, providing more information with the data that stations that run out of bicycles or available docking spaces, Capital Bikeshare with this information could expand the stations or istalling more stations nerby. 
+
+# Limitations
+
+This analysis provided insights into bicycle usage and distribution throughout the Washington, D.C. metropolitan area, there are some limitations that should be considered, including: 
+
+- The analysis is limited to September 2026. the Bicycle usage may vary through the year depending on weather conditions, holidays, special events, Etc. Therefore, this finding may nor represent the behavior of the network throughout the entire year. 
+
+- The data set does not include historical information about bicycle availability, station capacity, or unsuccessful rental attempts. This data could modify all this analysis and give shape to a new hypothesis question. 
+- The data set doe snot include the data from the actual trip (like routes). 
+
+# Conclusion 
+
+The purpose of the project was to identify Capital Bikeshare stations that consistently experience bicycle losses during weekday mornings and regain bicycles during the evening. We also investigate the travel patterns associated wit these imbalances. 
+
+We got 2 different peaks of the bicycle usage, one from 8 am and another one at 5 pm. The spatial analysis also revealed a geographical pattern in. which several stations located in northern Washington experiencing morning bicycle losses, while stations in downtown experience bicycle gains. This pattern was reversed during the evening. 
+
+The stations that had more priority with the given criteria (frequency of 80% and average lost of 10) was Columbia & Ontario Rd NW were experienced the largest average morning net bicycle loss, followed by 13th & D St NE and Lincoln Park / 13th & East Capitol St NE.
+
+The most interesting finding was the relationship between bicycle usage and public transportation. Three of the five selected stations share a hub (Union Station and Eastern Market Metro) as their two most frequent connections. from the six connections, there ere a 499 morning departures and 490 evening arrivals during September. I though to find that people were using bicycles to travel directly from their homes to their work places. But the results suggest that bicycles may be used to get to places of public transportation . 
+
+In conclusion, this project shows how temporal and spatial data analysiss can help identify patterns in urban mobility and provide useful information for data decision making. 
+
+Future research could incorporate additional months of trip data, historical bicycle availability, and a geospatial analysis using ArcGIS to further investigate these patterns and evaluate potential improvements to the bicycle distribution network. 
+
+
+
+```{r, include=FALSE}
+
+# ArcGis 
+
+bikes <- df |>
+  mutate(
+    date = as_date(started_at, tz = "America/New_York"),
+    start_hour = hour(started_at),
+    end_hour = hour(ended_at),
+    day = wday(started_at, label = TRUE),
+
+    day_type = if_else(
+      wday(started_at) %in% c(1, 7),
+      "Weekend",
+      "Weekday"
+    ),
+
+    travel_time_minutes = as.numeric(
+      difftime(ended_at, started_at, units = "mins")
+    )
+  )
+
+routes <- bikes |>
+  mutate(
+    period = case_when(
+      start_hour %in% 7:9 ~ "Morning",
+      start_hour %in% 16:18 ~ "Evening",
+      TRUE ~ "Other"
+    )
+  ) |>
+  filter(
+    day_type == "Weekday",
+    period != "Other",
+    !is.na(start_station_id),
+    !is.na(end_station_id),
+    start_station_id != "",
+    end_station_id != "",
+    start_station_id != end_station_id
+  ) |>
+  group_by(
+    start_station_id,
+    end_station_id,
+    period
+  ) |>
+  summarise(
+    total_trips = n(),
+    avg_travel_time = mean(travel_time_minutes, na.rm = TRUE),
+    .groups = "drop"
+  ) |>
+  arrange(desc(total_trips))
+
+routes <- routes |>
+  left_join(
+    stations |>
+      select(
+        start_station_id = station_id,
+        start_station_name = station_name,
+        start_lat = lat,
+        start_lng = lon
+      ),
+    by = "start_station_id"
+  ) |>
+  left_join(
+    stations |>
+      select(
+        end_station_id = station_id,
+        end_station_name = station_name,
+        end_lat = lat,
+        end_lng = lon
+      ),
+    by = "end_station_id"
+  )
+
+
+dir.create("data", showWarnings = FALSE)
+
+write_csv(routes, "data/routes.csv")
+
+library(sf)
+
+routes_sf <- routes |>
+  drop_na(start_lng, start_lat, end_lng, end_lat) |>
+  mutate(
+    geometry = paste0(
+      "LINESTRING (",
+      start_lng, " ", start_lat, ", ",
+      end_lng, " ", end_lat, ")"
+    )
+  ) |>
+  st_as_sf(
+    wkt = "geometry",
+    crs = 4326
+  )
+
+top_routes <- routes_sf |>
+  group_by(period) |>
+  slice_max(
+    order_by = total_trips,
+    n = 100,
+    with_ties = FALSE
+  ) |>
+  ungroup()
+
+st_write(
+  top_routes,
+  "data/top_routes.geojson",
+  delete_dsn = TRUE
+)
+
+
+```
+
+

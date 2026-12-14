@@ -1,131 +1,5 @@
 [
   {
-    "objectID": "story_telling.html",
-    "href": "story_telling.html",
-    "title": "about me",
-    "section": "",
-    "text": "MarkDown Basics",
-    "crumbs": [
-      "Story Telling"
-    ]
-  },
-  {
-    "objectID": "story_telling.html#title-2-header",
-    "href": "story_telling.html#title-2-header",
-    "title": "about me",
-    "section": "",
-    "text": "MarkDown Basics",
-    "crumbs": [
-      "Story Telling"
-    ]
-  },
-  {
-    "objectID": "Story_Telling/project2.html",
-    "href": "Story_Telling/project2.html",
-    "title": "Client Report - [Insert Project Title]",
-    "section": "",
-    "text": "Paste in a template\n\n\n\n\n Back to top",
-    "crumbs": [
-      "Story Telling",
-      "Project 2"
-    ]
-  },
-  {
-    "objectID": "resume.html",
-    "href": "resume.html",
-    "title": "Alan Ramirez Manriquez",
-    "section": "",
-    "text": "Data Science Student | Data Analyst\nEmail | LinkedIn | GitHub"
-  },
-  {
-    "objectID": "resume.html#currently",
-    "href": "resume.html#currently",
-    "title": "Isaac Newtons’s CV",
-    "section": "",
-    "text": "Standing on the shoulders of giants\n\n\nLaws of motion, gravitation, minting coins, disliking Robert Hooke\n\n\n\nCooling, power series, optics, alchemy, planetary motions, apples."
-  },
-  {
-    "objectID": "resume.html#education",
-    "href": "resume.html#education",
-    "title": "Alan Ramirez Manriquez",
-    "section": "Education",
-    "text": "Education\nB.S. in Data Science — Brigham Young University–Idaho\nExpected graduation: April 2029\n\nGPA: 4.00/4.00\nMinor in Statistics\nAcademic focus on statistical modeling, machine learning, mathematics, and data visualization."
-  },
-  {
-    "objectID": "resume.html#awards",
-    "href": "resume.html#awards",
-    "title": "Isaac Newtons’s CV",
-    "section": "",
-    "text": "2012 President, Royal Society, London, UK\nAssociate, French Academy of Science, Paris, France"
-  },
-  {
-    "objectID": "resume.html#publications",
-    "href": "resume.html#publications",
-    "title": "Isaac Newtons’s CV",
-    "section": "",
-    "text": "1669 Newton Sir I, De analysi per æquationes numero terminorum infinitas.\n1669 Lectiones opticæ.\netc. etc. etc.\n\n\n\n2012 Infinitesimal calculus for solutions to physics problems, SMBC patent 001"
-  },
-  {
-    "objectID": "resume.html#occupation",
-    "href": "resume.html#occupation",
-    "title": "Isaac Newtons’s CV",
-    "section": "",
-    "text": "1600 Royal Mint, London\n\nWarden\nMinted coins\n\n1600 Lucasian professor of Mathematics, Cambridge University"
-  },
-  {
-    "objectID": "Machine_Learning/project3.html",
-    "href": "Machine_Learning/project3.html",
-    "title": "Client Report - [Insert Project Title]",
-    "section": "",
-    "text": "Paste in a template\n\n\n\n\n Back to top",
-    "crumbs": [
-      "Machine Learning",
-      "Project 3"
-    ]
-  },
-  {
-    "objectID": "Machine_Learning/project1.html",
-    "href": "Machine_Learning/project1.html",
-    "title": "Client Report - [Insert Project Title]",
-    "section": "",
-    "text": "Paste in a template\n\n\n\n\n Back to top",
-    "crumbs": [
-      "Machine Learning",
-      "Project 1"
-    ]
-  },
-  {
-    "objectID": "full_stack.html",
-    "href": "full_stack.html",
-    "title": "about me",
-    "section": "",
-    "text": "MarkDown Basics",
-    "crumbs": [
-      "Full Stack"
-    ]
-  },
-  {
-    "objectID": "full_stack.html#title-2-header",
-    "href": "full_stack.html#title-2-header",
-    "title": "about me",
-    "section": "",
-    "text": "MarkDown Basics",
-    "crumbs": [
-      "Full Stack"
-    ]
-  },
-  {
-    "objectID": "Full_Stack/project1.html",
-    "href": "Full_Stack/project1.html",
-    "title": "Client Report - [Insert Project Title]",
-    "section": "",
-    "text": "Paste in a template\n\n\n\n\n Back to top",
-    "crumbs": [
-      "Full Stack",
-      "Project 1"
-    ]
-  },
-  {
     "objectID": "competition.html",
     "href": "competition.html",
     "title": "about me",
@@ -145,17 +19,6 @@
     "crumbs": [
       "Competitions",
       "Competition"
-    ]
-  },
-  {
-    "objectID": "Competition/project2.html",
-    "href": "Competition/project2.html",
-    "title": "Client Report - [Insert Project Title]",
-    "section": "",
-    "text": "Paste in a template\n\n\n\n\n Back to top",
-    "crumbs": [
-      "Competitions",
-      "Project 2"
     ]
   },
   {
@@ -181,45 +44,25 @@
     ]
   },
   {
-    "objectID": "Cleansing_Exploration/project2.html",
-    "href": "Cleansing_Exploration/project2.html",
+    "objectID": "Full_Stack/project1.html",
+    "href": "Full_Stack/project1.html",
     "title": "Client Report - [Insert Project Title]",
     "section": "",
     "text": "Paste in a template\n\n\n\n\n Back to top",
     "crumbs": [
-      "Data Exploration",
-      "Project 2"
-    ]
-  },
-  {
-    "objectID": "cleansing.html",
-    "href": "cleansing.html",
-    "title": "about me",
-    "section": "",
-    "text": "MarkDown Basics",
-    "crumbs": [
-      "Data Cleansing"
-    ]
-  },
-  {
-    "objectID": "cleansing.html#title-2-header",
-    "href": "cleansing.html#title-2-header",
-    "title": "about me",
-    "section": "",
-    "text": "MarkDown Basics",
-    "crumbs": [
-      "Data Cleansing"
-    ]
-  },
-  {
-    "objectID": "Cleansing_Exploration/project1.html",
-    "href": "Cleansing_Exploration/project1.html",
-    "title": "Client Report - [Insert Project Title]",
-    "section": "",
-    "text": "Paste in a template\n\n\n\n\n Back to top",
-    "crumbs": [
-      "Data Exploration",
+      "Full Stack",
       "Project 1"
+    ]
+  },
+  {
+    "objectID": "Competition/project2.html",
+    "href": "Competition/project2.html",
+    "title": "Client Report - [Insert Project Title]",
+    "section": "",
+    "text": "Paste in a template\n\n\n\n\n Back to top",
+    "crumbs": [
+      "Competitions",
+      "Project 2"
     ]
   },
   {
@@ -234,92 +77,14 @@
     ]
   },
   {
-    "objectID": "Cleansing_Projects/project2.html",
-    "href": "Cleansing_Projects/project2.html",
-    "title": "Client Report - [Insert Project Title]",
+    "objectID": "Cleansing_Exploration/project1.html",
+    "href": "Cleansing_Exploration/project1.html",
+    "title": "Where Do the Bikes Go?",
     "section": "",
-    "text": "Paste in a template\n\n\n\n\n Back to top",
+    "text": "Bicycles have long been an important means of transportation, becoming a preferred option for many people who want to reach their destinations quickly, particularly in urban areas. As a result, many cities have implemented bike-sharing stations to facilitate mobility between different destinations.\nIn this analysis, we will use data from Capital Bikeshare to identify travel patterns and explore opportunities to improve its services in Washington, D.C. To identify potential areas for improvement and better meet the needs of riders, we will focus on the following research question.\n\n\nWhich Capital Bikeshare stations consistently lose bicycles during weekday mornings and regain them in the evening, and what are the most frequent station-to-station connections associated with this pattern?\nObjective: Identify stations that could benefit from bicycled redistribution and investigate the geographical patterns behind these imbalances.\n\n\n\nThe data was collected from Capital Bikeshare website, this is from the month of September 2026.\nTo facilitate the analysis of bicycle usage I will read the data and create some features that will help for the summaries. I saved the data using in a RDS file for more analysis in the future.\n\n\nShow the code\nlibrary(tidyverse)\nlibrary(leaflet)\nlibrary(lubridate)\n\nurl &lt;- \"https://s3.amazonaws.com/capitalbikeshare-data/202609-capitalbikeshare-tripdata.zip\"\n\nfolder &lt;- tempdir()\nzip_file &lt;- file.path(folder, \"capital.zip\")\n\ndownload.file(url, zip_file, mode = \"wb\")\n\nunzip(zip_file, exdir = folder)\n\nfiles &lt;- list.files(folder, pattern = \"\\\\.csv$\",\n                    full.names = TRUE, recursive = TRUE)\n\ncapital &lt;- read_csv(files[1],locale = locale(tz = \"America/New_York\"))\n\ndir.create('data', showWarnings = FALSE)\nsaveRDS(capital, \"data/capital.rds\")\n\ndf &lt;- readRDS(\"data/capital.rds\")\n\n\nbikes &lt;- df |&gt;\n  mutate(\n    date = as_date(started_at, tz = \"America/New_York\"),\n    start_hour = hour(started_at),\n    end_hour = hour(ended_at),\n    day = wday(started_at, label = TRUE),\n    day_type = if_else(\n      wday(started_at) %in% c(1, 7),\n      \"Weekend\",\n      \"Weekday\"\n    )\n  )",
     "crumbs": [
-      "Data Cleansing",
-      "Project 2"
-    ]
-  },
-  {
-    "objectID": "Competition/project1.html",
-    "href": "Competition/project1.html",
-    "title": "Client Report - [Insert Project Title]",
-    "section": "",
-    "text": "Paste in a template\n\n\n\n\n Back to top",
-    "crumbs": [
-      "Competitions",
+      "Data Exploration",
       "Project 1"
-    ]
-  },
-  {
-    "objectID": "Competition/project3.html",
-    "href": "Competition/project3.html",
-    "title": "Client Report - [Insert Project Title]",
-    "section": "",
-    "text": "Paste in a template\n\n\n\n\n Back to top",
-    "crumbs": [
-      "Competitions",
-      "Project 3"
-    ]
-  },
-  {
-    "objectID": "exploration.html",
-    "href": "exploration.html",
-    "title": "about me",
-    "section": "",
-    "text": "MarkDown Basics",
-    "crumbs": [
-      "Data Exploration"
-    ]
-  },
-  {
-    "objectID": "exploration.html#title-2-header",
-    "href": "exploration.html#title-2-header",
-    "title": "about me",
-    "section": "",
-    "text": "MarkDown Basics",
-    "crumbs": [
-      "Data Exploration"
-    ]
-  },
-  {
-    "objectID": "Full_Stack/project2.html",
-    "href": "Full_Stack/project2.html",
-    "title": "Client Report - [Insert Project Title]",
-    "section": "",
-    "text": "Paste in a template\n\n\n\n\n Back to top",
-    "crumbs": [
-      "Full Stack",
-      "Project 2"
-    ]
-  },
-  {
-    "objectID": "index.html",
-    "href": "index.html",
-    "title": "about me",
-    "section": "",
-    "text": "MarkDown Basics"
-  },
-  {
-    "objectID": "index.html#title-2-header",
-    "href": "index.html#title-2-header",
-    "title": "about me",
-    "section": "",
-    "text": "MarkDown Basics"
-  },
-  {
-    "objectID": "Machine_Learning/project2.html",
-    "href": "Machine_Learning/project2.html",
-    "title": "Client Report - [Insert Project Title]",
-    "section": "",
-    "text": "Paste in a template\n\n\n\n\n Back to top",
-    "crumbs": [
-      "Machine Learning",
-      "Project 2"
     ]
   },
   {
@@ -343,26 +108,40 @@
     ]
   },
   {
-    "objectID": "Story_Telling/project1.html",
-    "href": "Story_Telling/project1.html",
+    "objectID": "Machine_Learning/project3.html",
+    "href": "Machine_Learning/project3.html",
     "title": "Client Report - [Insert Project Title]",
     "section": "",
     "text": "Paste in a template\n\n\n\n\n Back to top",
     "crumbs": [
-      "Story Telling",
+      "Machine Learning",
+      "Project 3"
+    ]
+  },
+  {
+    "objectID": "Machine_Learning/project1.html",
+    "href": "Machine_Learning/project1.html",
+    "title": "Client Report - [Insert Project Title]",
+    "section": "",
+    "text": "Paste in a template\n\n\n\n\n Back to top",
+    "crumbs": [
+      "Machine Learning",
       "Project 1"
     ]
   },
   {
-    "objectID": "Story_Telling/project3.html",
-    "href": "Story_Telling/project3.html",
-    "title": "Client Report - [Insert Project Title]",
+    "objectID": "resume.html",
+    "href": "resume.html",
+    "title": "Alan Ramirez Manriquez",
     "section": "",
-    "text": "Paste in a template\n\n\n\n\n Back to top",
-    "crumbs": [
-      "Story Telling",
-      "Project 3"
-    ]
+    "text": "Data Science Student | Data Analyst\nEmail | LinkedIn | GitHub"
+  },
+  {
+    "objectID": "resume.html#education",
+    "href": "resume.html#education",
+    "title": "Alan Ramirez Manriquez",
+    "section": "Education",
+    "text": "Education\nB.S. in Data Science — Brigham Young University–Idaho\nExpected graduation: April 2029\n\nGPA: 4.00/4.00\nMinor in Statistics\nAcademic focus on statistical modeling, machine learning, mathematics, and data visualization."
   },
   {
     "objectID": "resume.html#certifications",
@@ -391,5 +170,282 @@
     "title": "Alan Ramirez Manriquez",
     "section": "Skills & Qualifications",
     "text": "Skills & Qualifications\n\nProgramming: Python (pandas, NumPy, scikit-learn), R, SQL, C++.\nMathematics and Statistics: Calculus, linear algebra, probability, statistical inference, and regression analysis.\nData Analysis and Machine Learning: Data preprocessing, exploratory data analysis, statistical modeling, and predictive modeling.\nData Visualization and Reporting: ggplot2, Matplotlib, Power BI, Quarto, and Markdown.\nDatabases: MySQL, relational databases, joins, CTEs, and window functions.\nVersion Control: Git and GitHub.\nProfessional Skills: Attention to detail, collaborative problem-solving, and data storytelling.\nLanguages: Spanish (native), English, French, and Haitian Creole."
+  },
+  {
+    "objectID": "Story_Telling/project3.html",
+    "href": "Story_Telling/project3.html",
+    "title": "Client Report - [Insert Project Title]",
+    "section": "",
+    "text": "Paste in a template\n\n\n\n\n Back to top",
+    "crumbs": [
+      "Story Telling",
+      "Project 3"
+    ]
+  },
+  {
+    "objectID": "Story_Telling/project1.html",
+    "href": "Story_Telling/project1.html",
+    "title": "Client Report - [Insert Project Title]",
+    "section": "",
+    "text": "Paste in a template\n\n\n\n\n Back to top",
+    "crumbs": [
+      "Story Telling",
+      "Project 1"
+    ]
+  },
+  {
+    "objectID": "Story_Telling/project2.html",
+    "href": "Story_Telling/project2.html",
+    "title": "Client Report - [Insert Project Title]",
+    "section": "",
+    "text": "Paste in a template\n\n\n\n\n Back to top",
+    "crumbs": [
+      "Story Telling",
+      "Project 2"
+    ]
+  },
+  {
+    "objectID": "exploration.html",
+    "href": "exploration.html",
+    "title": "about me",
+    "section": "",
+    "text": "MarkDown Basics",
+    "crumbs": [
+      "Data Exploration"
+    ]
+  },
+  {
+    "objectID": "exploration.html#title-2-header",
+    "href": "exploration.html#title-2-header",
+    "title": "about me",
+    "section": "",
+    "text": "MarkDown Basics",
+    "crumbs": [
+      "Data Exploration"
+    ]
+  },
+  {
+    "objectID": "cleansing.html",
+    "href": "cleansing.html",
+    "title": "Title 1 Header",
+    "section": "",
+    "text": "MarkDown Basics",
+    "crumbs": [
+      "Data Cleansing"
+    ]
+  },
+  {
+    "objectID": "cleansing.html#title-2-header",
+    "href": "cleansing.html#title-2-header",
+    "title": "Title 1 Header",
+    "section": "",
+    "text": "MarkDown Basics",
+    "crumbs": [
+      "Data Cleansing"
+    ]
+  },
+  {
+    "objectID": "Machine_Learning/project2.html",
+    "href": "Machine_Learning/project2.html",
+    "title": "Client Report - [Insert Project Title]",
+    "section": "",
+    "text": "Paste in a template\n\n\n\n\n Back to top",
+    "crumbs": [
+      "Machine Learning",
+      "Project 2"
+    ]
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "about me",
+    "section": "",
+    "text": "MarkDown Basics"
+  },
+  {
+    "objectID": "index.html#title-2-header",
+    "href": "index.html#title-2-header",
+    "title": "about me",
+    "section": "",
+    "text": "MarkDown Basics"
+  },
+  {
+    "objectID": "story_telling.html",
+    "href": "story_telling.html",
+    "title": "about me",
+    "section": "",
+    "text": "MarkDown Basics",
+    "crumbs": [
+      "Story Telling"
+    ]
+  },
+  {
+    "objectID": "story_telling.html#title-2-header",
+    "href": "story_telling.html#title-2-header",
+    "title": "about me",
+    "section": "",
+    "text": "MarkDown Basics",
+    "crumbs": [
+      "Story Telling"
+    ]
+  },
+  {
+    "objectID": "Cleansing_Exploration/project2.html",
+    "href": "Cleansing_Exploration/project2.html",
+    "title": "Client Report - [Insert Project Title]",
+    "section": "",
+    "text": "Paste in a template\n\n\n\n\n Back to top",
+    "crumbs": [
+      "Data Exploration",
+      "Project 2"
+    ]
+  },
+  {
+    "objectID": "Competition/project1.html",
+    "href": "Competition/project1.html",
+    "title": "Client Report - [Insert Project Title]",
+    "section": "",
+    "text": "Paste in a template\n\n\n\n\n Back to top",
+    "crumbs": [
+      "Competitions",
+      "Project 1"
+    ]
+  },
+  {
+    "objectID": "Competition/project3.html",
+    "href": "Competition/project3.html",
+    "title": "Client Report - [Insert Project Title]",
+    "section": "",
+    "text": "Paste in a template\n\n\n\n\n Back to top",
+    "crumbs": [
+      "Competitions",
+      "Project 3"
+    ]
+  },
+  {
+    "objectID": "Full_Stack/project2.html",
+    "href": "Full_Stack/project2.html",
+    "title": "Client Report - [Insert Project Title]",
+    "section": "",
+    "text": "Paste in a template\n\n\n\n\n Back to top",
+    "crumbs": [
+      "Full Stack",
+      "Project 2"
+    ]
+  },
+  {
+    "objectID": "Cleansing_Projects/project2.html",
+    "href": "Cleansing_Projects/project2.html",
+    "title": "Client Report - [Insert Project Title]",
+    "section": "",
+    "text": "Paste in a template\n\n\n\n\n Back to top",
+    "crumbs": [
+      "Data Cleansing",
+      "Project 2"
+    ]
+  },
+  {
+    "objectID": "full_stack.html",
+    "href": "full_stack.html",
+    "title": "about me",
+    "section": "",
+    "text": "MarkDown Basics",
+    "crumbs": [
+      "Full Stack"
+    ]
+  },
+  {
+    "objectID": "full_stack.html#title-2-header",
+    "href": "full_stack.html#title-2-header",
+    "title": "about me",
+    "section": "",
+    "text": "MarkDown Basics",
+    "crumbs": [
+      "Full Stack"
+    ]
+  },
+  {
+    "objectID": "cleansing.html#research-question",
+    "href": "cleansing.html#research-question",
+    "title": "Where Do the Bikes Go?",
+    "section": "",
+    "text": "Which Capital Bikeshare stations consistently lose bicycles during weekday mornings and regain them in the evening, and what are the most frequent station-to-station connections associated with this pattern?\nObjective: Identify stations that could benefit from bicycled redistribution and investigate the geographical patterns behind these imbalances.",
+    "crumbs": [
+      "Data Cleansing"
+    ]
+  },
+  {
+    "objectID": "cleansing.html#data-source-and-data-wrangling",
+    "href": "cleansing.html#data-source-and-data-wrangling",
+    "title": "Where Do the Bikes Go?",
+    "section": "",
+    "text": "The data was collected from Capital Bikeshare website, this is from the month of September 2026.\nTo facilitate the analysis of bicycle usage I will read the data and create some features that will help for the summaries. I saved the data using in a RDS file for more analysis in the future.\n\nlibrary(tidyverse)\nlibrary(leaflet)\nlibrary(lubridate)\n\nurl &lt;- \"https://s3.amazonaws.com/capitalbikeshare-data/202609-capitalbikeshare-tripdata.zip\"\n\nfolder &lt;- tempdir()\nzip_file &lt;- file.path(folder, \"capital.zip\")\n\ndownload.file(url, zip_file, mode = \"wb\")\n\nunzip(zip_file, exdir = folder)\n\nfiles &lt;- list.files(folder, pattern = \"\\\\.csv$\",\n                    full.names = TRUE, recursive = TRUE)\n\ncapital &lt;- read_csv(files[1],locale = locale(tz = \"America/New_York\"))\n\ndir.create('data', showWarnings = FALSE)\nsaveRDS(capital, \"data/capital.rds\")\n\ndf &lt;- readRDS(\"data/capital.rds\")\n\n\nbikes &lt;- df |&gt;\n  mutate(\n    date = as_date(started_at, tz = \"America/New_York\"),\n    start_hour = hour(started_at),\n    end_hour = hour(ended_at),\n    day = wday(started_at, label = TRUE),\n    day_type = if_else(\n      wday(started_at) %in% c(1, 7),\n      \"Weekend\",\n      \"Weekday\"\n    )\n  )",
+    "crumbs": [
+      "Data Cleansing"
+    ]
+  },
+  {
+    "objectID": "cleansing.html#weekdays-and-weekend-travel-patterns",
+    "href": "cleansing.html#weekdays-and-weekend-travel-patterns",
+    "title": "Where Do the Bikes Go?",
+    "section": "Weekdays and Weekend Travel Patterns",
+    "text": "Weekdays and Weekend Travel Patterns\n\nhourly_trips &lt;- bikes |&gt;\n  count(date, start_hour, name = \"trips\") |&gt;\n  \n  # includes the entries with no values. with 0\n  complete(\n  date,\n  start_hour = 0:23,\n  fill = list(trips = 0)\n  ) |&gt;\n  \n  mutate(\n    day_type = if_else(\n      wday(date) %in% c(1, 7),\n      \"Weekend\",\n      \"Weekday\"\n    )\n  ) |&gt;\n  \n  group_by(day_type, start_hour) |&gt;\n  summarise(\n    avg_trips = mean(trips),\n    .groups = \"drop\"\n  )\n\n\nggplot(hourly_trips, aes(x = start_hour, y = avg_trips, color = day_type)) +\n\n  geom_line() +\n  geom_point() +\n\n  scale_x_continuous(\n    breaks = seq(0, 22, 2)\n  ) +\n\n  scale_y_continuous(\n    labels = scales::comma\n  ) +\n\n  scale_color_manual(\n    values = c(\n      \"Weekday\" = \"#197278\",\n      \"Weekend\" = \"#C44536\"\n    )\n  ) +\n\n  labs(\n    title = \"When does Washington ride?\",\n    subtitle = \"Average hourly bicycle departures, September 2026\",\n    x = \"Hour of the day\",\n    y = \"Average number of departures\",\n    color = NULL,\n    caption = \"Source: Capital Bikeshare\"\n  ) +\n\n  theme_minimal() +\n  \n  theme(\n    legend.position = \"top\",\n    plot.title = element_text(\n      face = \"bold\",\n      size = 18\n    )\n  )\n\n\n\n\n\n\n\n\nBy looking at the graph we can notice that there is two peaks in the weeks days at 8 am and at 17 pm, so in the following analysis we will be using this two peaks. This suggest that people are using the bicycles from Capital Bikeshare to transport to their jobs during the morning and afternoon rush hours.\nIn addition, we can also identify a curve for the average in departures per hour on the weekend. My hypothesis for this curve could be people visiting the city and not for work, that couls explain why is more consistent during the afternoon.",
+    "crumbs": [
+      "Data Cleansing"
+    ]
+  },
+  {
+    "objectID": "cleansing.html#measuring-station-imbalances",
+    "href": "cleansing.html#measuring-station-imbalances",
+    "title": "Where Do the Bikes Go?",
+    "section": "Measuring Station Imbalances",
+    "text": "Measuring Station Imbalances\n\ndepartures &lt;- bikes |&gt;\n  select(\n    station_id = start_station_id,\n    started_at,\n    start_hour\n  ) |&gt;\n  mutate(\n  period = case_when(\n    start_hour %in% 7:9 ~ \"Morning\",\n    start_hour %in% 16:18 ~ \"Evening\",\n    TRUE ~ \"Other\"\n  )\n) |&gt;\n  filter(\n    wday(started_at) %in% 2:6,\n    period != \"Other\",\n    !is.na(station_id),\n    station_id != \"\"\n  ) |&gt;\n  group_by(station_id, period) |&gt;\n  summarise(\n    departures = n(),\n    .groups = \"drop\"\n  )\n\n\narrivals &lt;- bikes |&gt;\n  select(\n    station_id = end_station_id,\n    ended_at,\n    end_hour\n  ) |&gt;\n  mutate(\n  period = case_when(\n    end_hour %in% 7:9 ~ \"Morning\",\n    end_hour %in% 16:18 ~ \"Evening\",\n    TRUE ~ \"Other\"\n  )\n) |&gt;\n  filter(\n    wday(ended_at) %in% 2:6,\n    month(ended_at) == 9,\n    year(ended_at) == 2026,\n    period != \"Other\",\n    !is.na(station_id),\n    station_id != \"\"\n  ) |&gt;\n  group_by(station_id, period) |&gt;\n  summarise(\n    arrivals = n(),\n    .groups = \"drop\"\n  )\n\n\n# join them \nstation_flow &lt;- departures |&gt;\n  full_join(\n    arrivals,\n    by = c(\"station_id\", \"period\")\n  ) |&gt;\n  mutate(\n    departures = replace_na(departures, 0),\n    arrivals = replace_na(arrivals, 0),\n    net_flow = arrivals - departures,\n    total_activity = arrivals + departures\n  )\n\n\n# get the coordinates\nstations &lt;- bikes |&gt;\n  select(\n    station_id = start_station_id,\n    station_name = start_station_name,\n    lat = start_lat,\n    lon = start_lng\n  ) |&gt;\n  group_by(station_id) |&gt;\n  summarise(\n    station_name = first(station_name, na_rm = TRUE),\n    lat = median(lat),\n    lon = median(lon),\n    .groups = \"drop\"\n  )\n\n\n\nstation_flow &lt;- station_flow |&gt;\n  left_join(stations, by = \"station_id\") |&gt;\n  mutate(\n    flow_color = case_when(\n      net_flow &lt; 0 ~ \"#D64045\",\n      net_flow &gt; 0 ~ \"#247BA0\",\n      TRUE ~ \"#999999\"\n    ),\n    radius = 3 + sqrt(abs(net_flow)) * 0.6\n  )\n\nNow we can represent this values in an interactive map using leaflet(), I will add all the summaries in each station.\n\nmorning &lt;- station_flow |&gt;\n  filter(period == \"Morning\",\n         !is.na(lat), !is.na(lon))\n\nevening &lt;- station_flow |&gt;\n  filter(period == \"Evening\",\n         !is.na(lat), !is.na(lon))\n\n\nleaflet() |&gt;\n\n  addTiles() |&gt;\n\n  setView(\n    lng = -77.0369,\n    lat = 38.9072,\n    zoom = 13\n  ) |&gt;\n\n  #  mornign option\n  addCircleMarkers(\n    data = morning,\n    lng = ~lon,\n    lat = ~lat,\n    radius = ~radius,\n    fillColor = ~flow_color,\n    fillOpacity = 0.8,\n    color = \"white\",\n    weight = 1,\n    group = \"Morning\",\n\n    label = ~station_name,\n\n    popup = ~paste0(\n      \"&lt;b&gt;\", station_name, \"&lt;/b&gt;&lt;br&gt;\",\n      \"Period: Morning&lt;br&gt;\",\n      \"Departures: \", departures, \"&lt;br&gt;\",\n      \"Arrivals: \", arrivals, \"&lt;br&gt;\",\n      \"&lt;b&gt;Net Flow: \", net_flow, \"&lt;/b&gt;&lt;br&gt;\",\n      \"Total Activity: \", total_activity\n    )\n  ) |&gt;\n\n  # evening \n  addCircleMarkers(\n    data = evening,\n    lng = ~lon,\n    lat = ~lat,\n    radius = ~radius,\n    fillColor = ~flow_color,\n    fillOpacity = 0.8,\n    color = \"white\",\n    weight = 1,\n    group = \"Evening\",\n\n    label = ~station_name,\n\n    popup = ~paste0(\n      \"&lt;b&gt;\", station_name, \"&lt;/b&gt;&lt;br&gt;\",\n      \"Period: Evening&lt;br&gt;\",\n      \"Departures: \", departures, \"&lt;br&gt;\",\n      \"Arrivals: \", arrivals, \"&lt;br&gt;\",\n      \"&lt;b&gt;Net Flow: \", net_flow, \"&lt;/b&gt;&lt;br&gt;\",\n      \"Total Activity: \", total_activity\n    )\n  ) |&gt;\n\n  # selector for the time (period)\n  addLayersControl(\n    baseGroups = c(\"Morning\", \"Evening\"),\n    options = layersControlOptions(\n      collapsed = FALSE\n    )\n  ) |&gt;\n\n  hideGroup(\"Evening\") |&gt;\n\n  #legend\n  addLegend(\n    position = \"bottomright\",\n    colors = c(\"#D64045\", \"#247BA0\", \"#999999\"),\n    labels = c(\n      \"Net Bicycle Loss\",\n      \"Net Bicycle Gain\",\n      \"Balanced\"\n    ),\n    title = \"Net Bicycle Flow\",\n    opacity = 0.9\n  )\n\n\n\n\n\nHere we can observe the geographical pattern of the net bicycle flow throughout the Washington, D.C. metropolitan area.\nDuring the morning we can see that there is a large consecrations on the northern part of the city experience a net bicycle loss while the stations located in downtown experience a net bicycle gain. This partner appears to reverse during the evening. when several downtown stations experience a net bicycle loss and stations in the northerner part of the city regain bicycles.\nThis behavior suffer that people may be using bicycles as a means of transportation to commute downton in the morning and return to residential areas in the evening as we saw it in the previous graph.\nAnother observation is that I cannot identify a single station that clearly dominates the imbalance. Instead, the pattern appears to be distributed across several geographically concentrated groups of stations.\nThese findings suffer that Capital Bikeshare could benefit from monitoring bicycle availability in northern neighborhoods before the morning rush hour and downtown before the evening rush hour. To determine which stations consistently experience these imbalances, a more detailed analysis of daily bicycle movements is necessary.",
+    "crumbs": [
+      "Data Cleansing"
+    ]
+  },
+  {
+    "objectID": "Cleansing_Exploration/project1.html#research-question",
+    "href": "Cleansing_Exploration/project1.html#research-question",
+    "title": "Where Do the Bikes Go?",
+    "section": "",
+    "text": "Which Capital Bikeshare stations consistently lose bicycles during weekday mornings and regain them in the evening, and what are the most frequent station-to-station connections associated with this pattern?\nObjective: Identify stations that could benefit from bicycled redistribution and investigate the geographical patterns behind these imbalances.",
+    "crumbs": [
+      "Data Exploration",
+      "Project 1"
+    ]
+  },
+  {
+    "objectID": "Cleansing_Exploration/project1.html#data-source-and-data-wrangling",
+    "href": "Cleansing_Exploration/project1.html#data-source-and-data-wrangling",
+    "title": "Where Do the Bikes Go?",
+    "section": "",
+    "text": "The data was collected from Capital Bikeshare website, this is from the month of September 2026.\nTo facilitate the analysis of bicycle usage I will read the data and create some features that will help for the summaries. I saved the data using in a RDS file for more analysis in the future.\n\n\nShow the code\nlibrary(tidyverse)\nlibrary(leaflet)\nlibrary(lubridate)\n\nurl &lt;- \"https://s3.amazonaws.com/capitalbikeshare-data/202609-capitalbikeshare-tripdata.zip\"\n\nfolder &lt;- tempdir()\nzip_file &lt;- file.path(folder, \"capital.zip\")\n\ndownload.file(url, zip_file, mode = \"wb\")\n\nunzip(zip_file, exdir = folder)\n\nfiles &lt;- list.files(folder, pattern = \"\\\\.csv$\",\n                    full.names = TRUE, recursive = TRUE)\n\ncapital &lt;- read_csv(files[1],locale = locale(tz = \"America/New_York\"))\n\ndir.create('data', showWarnings = FALSE)\nsaveRDS(capital, \"data/capital.rds\")\n\ndf &lt;- readRDS(\"data/capital.rds\")\n\n\nbikes &lt;- df |&gt;\n  mutate(\n    date = as_date(started_at, tz = \"America/New_York\"),\n    start_hour = hour(started_at),\n    end_hour = hour(ended_at),\n    day = wday(started_at, label = TRUE),\n    day_type = if_else(\n      wday(started_at) %in% c(1, 7),\n      \"Weekend\",\n      \"Weekday\"\n    )\n  )",
+    "crumbs": [
+      "Data Exploration",
+      "Project 1"
+    ]
+  },
+  {
+    "objectID": "Cleansing_Exploration/project1.html#weekdays-and-weekend-travel-patterns",
+    "href": "Cleansing_Exploration/project1.html#weekdays-and-weekend-travel-patterns",
+    "title": "Where Do the Bikes Go?",
+    "section": "Weekdays and Weekend Travel Patterns",
+    "text": "Weekdays and Weekend Travel Patterns\n\n\nShow the code\nhourly_trips &lt;- bikes |&gt;\n  count(date, start_hour, name = \"trips\") |&gt;\n  \n  # includes the entries with no values. with 0\n  complete(\n  date,\n  start_hour = 0:23,\n  fill = list(trips = 0)\n  ) |&gt;\n  \n  mutate(\n    day_type = if_else(\n      wday(date) %in% c(1, 7),\n      \"Weekend\",\n      \"Weekday\"\n    )\n  ) |&gt;\n  \n  group_by(day_type, start_hour) |&gt;\n  summarise(\n    avg_trips = mean(trips),\n    .groups = \"drop\"\n  )\n\n\nggplot(hourly_trips, aes(x = start_hour, y = avg_trips, color = day_type)) +\n\n  geom_line() +\n  geom_point() +\n\n  scale_x_continuous(\n    breaks = seq(0, 22, 2)\n  ) +\n\n  scale_y_continuous(\n    labels = scales::comma\n  ) +\n\n  scale_color_manual(\n    values = c(\n      \"Weekday\" = \"#197278\",\n      \"Weekend\" = \"#C44536\"\n    )\n  ) +\n\n  labs(\n    title = \"When does Washington ride?\",\n    subtitle = \"Average hourly bicycle departures, September 2026\",\n    x = \"Hour of the day\",\n    y = \"Average number of departures\",\n    color = NULL,\n    caption = \"Source: Capital Bikeshare\"\n  ) +\n\n  theme_minimal() +\n  \n  theme(\n    legend.position = \"top\",\n    plot.title = element_text(\n      face = \"bold\",\n      size = 18\n    )\n  )\n\n\n\n\n\n\n\n\n\nBy looking at the graph we can notice that there is two peaks in the weeks days at 8 am and at 17 pm, so in the following analysis we will be using this two peaks. This suggest that people are using the bicycles from Capital Bikeshare to transport to their jobs during the morning and afternoon rush hours.\nIn addition, we can also identify a curve for the average in departures per hour on the weekend. My hypothesis for this curve could be people visiting the city and not for work, that couls explain why is more consistent during the afternoon.",
+    "crumbs": [
+      "Data Exploration",
+      "Project 1"
+    ]
+  },
+  {
+    "objectID": "Cleansing_Exploration/project1.html#measuring-station-imbalances",
+    "href": "Cleansing_Exploration/project1.html#measuring-station-imbalances",
+    "title": "Where Do the Bikes Go?",
+    "section": "Measuring Station Imbalances",
+    "text": "Measuring Station Imbalances\n\n\nShow the code\ndepartures &lt;- bikes |&gt;\n  select(\n    station_id = start_station_id,\n    started_at,\n    start_hour\n  ) |&gt;\n  mutate(\n  period = case_when(\n    start_hour %in% 7:9 ~ \"Morning\",\n    start_hour %in% 16:18 ~ \"Evening\",\n    TRUE ~ \"Other\"\n  )\n) |&gt;\n  filter(\n    wday(started_at) %in% 2:6,\n    period != \"Other\",\n    !is.na(station_id),\n    station_id != \"\"\n  ) |&gt;\n  group_by(station_id, period) |&gt;\n  summarise(\n    departures = n(),\n    .groups = \"drop\"\n  )\n\n\narrivals &lt;- bikes |&gt;\n  select(\n    station_id = end_station_id,\n    ended_at,\n    end_hour\n  ) |&gt;\n  mutate(\n  period = case_when(\n    end_hour %in% 7:9 ~ \"Morning\",\n    end_hour %in% 16:18 ~ \"Evening\",\n    TRUE ~ \"Other\"\n  )\n) |&gt;\n  filter(\n    wday(ended_at) %in% 2:6,\n    month(ended_at) == 9,\n    year(ended_at) == 2026,\n    period != \"Other\",\n    !is.na(station_id),\n    station_id != \"\"\n  ) |&gt;\n  group_by(station_id, period) |&gt;\n  summarise(\n    arrivals = n(),\n    .groups = \"drop\"\n  )\n\n\n# join them \nstation_flow &lt;- departures |&gt;\n  full_join(\n    arrivals,\n    by = c(\"station_id\", \"period\")\n  ) |&gt;\n  mutate(\n    departures = replace_na(departures, 0),\n    arrivals = replace_na(arrivals, 0),\n    net_flow = arrivals - departures,\n    total_activity = arrivals + departures\n  )\n\n\n# get the coordinates\nstations &lt;- bikes |&gt;\n  select(\n    station_id = start_station_id,\n    station_name = start_station_name,\n    lat = start_lat,\n    lon = start_lng\n  ) |&gt;\n  group_by(station_id) |&gt;\n  summarise(\n    station_name = first(station_name, na_rm = TRUE),\n    lat = median(lat),\n    lon = median(lon),\n    .groups = \"drop\"\n  )\n\n\n\nstation_flow &lt;- station_flow |&gt;\n  left_join(stations, by = \"station_id\") |&gt;\n  mutate(\n    flow_color = case_when(\n      net_flow &lt; 0 ~ \"#D64045\",\n      net_flow &gt; 0 ~ \"#247BA0\",\n      TRUE ~ \"#999999\"\n    ),\n    radius = 3 + sqrt(abs(net_flow)) * 0.6\n  )\n\n\nNow we can represent this values in an interactive map using leaflet(), I will add all the summaries in each station.\n\n\nShow the code\nmorning &lt;- station_flow |&gt;\n  filter(period == \"Morning\",\n         !is.na(lat), !is.na(lon))\n\nevening &lt;- station_flow |&gt;\n  filter(period == \"Evening\",\n         !is.na(lat), !is.na(lon))\n\n\nleaflet() |&gt;\n\n  addTiles() |&gt;\n\n  setView(\n    lng = -77.0369,\n    lat = 38.9072,\n    zoom = 13\n  ) |&gt;\n\n  #  mornign option\n  addCircleMarkers(\n    data = morning,\n    lng = ~lon,\n    lat = ~lat,\n    radius = ~radius,\n    fillColor = ~flow_color,\n    fillOpacity = 0.8,\n    color = \"white\",\n    weight = 1,\n    group = \"Morning\",\n\n    label = ~station_name,\n\n    popup = ~paste0(\n      \"&lt;b&gt;\", station_name, \"&lt;/b&gt;&lt;br&gt;\",\n      \"Period: Morning&lt;br&gt;\",\n      \"Departures: \", departures, \"&lt;br&gt;\",\n      \"Arrivals: \", arrivals, \"&lt;br&gt;\",\n      \"&lt;b&gt;Net Flow: \", net_flow, \"&lt;/b&gt;&lt;br&gt;\",\n      \"Total Activity: \", total_activity\n    )\n  ) |&gt;\n\n  # evening \n  addCircleMarkers(\n    data = evening,\n    lng = ~lon,\n    lat = ~lat,\n    radius = ~radius,\n    fillColor = ~flow_color,\n    fillOpacity = 0.8,\n    color = \"white\",\n    weight = 1,\n    group = \"Evening\",\n\n    label = ~station_name,\n\n    popup = ~paste0(\n      \"&lt;b&gt;\", station_name, \"&lt;/b&gt;&lt;br&gt;\",\n      \"Period: Evening&lt;br&gt;\",\n      \"Departures: \", departures, \"&lt;br&gt;\",\n      \"Arrivals: \", arrivals, \"&lt;br&gt;\",\n      \"&lt;b&gt;Net Flow: \", net_flow, \"&lt;/b&gt;&lt;br&gt;\",\n      \"Total Activity: \", total_activity\n    )\n  ) |&gt;\n\n  # selector for the time (period)\n  addLayersControl(\n    baseGroups = c(\"Morning\", \"Evening\"),\n    options = layersControlOptions(\n      collapsed = FALSE\n    )\n  ) |&gt;\n\n  hideGroup(\"Evening\") |&gt;\n\n  #legend\n  addLegend(\n    position = \"bottomright\",\n    colors = c(\"#D64045\", \"#247BA0\", \"#999999\"),\n    labels = c(\n      \"Net Bicycle Loss\",\n      \"Net Bicycle Gain\",\n      \"Balanced\"\n    ),\n    title = \"Net Bicycle Flow\",\n    opacity = 0.9\n  )\n\n\n\n\n\n\nHere we can observe the geographical pattern of the net bicycle flow throughout the Washington, D.C. metropolitan area.\nDuring the morning we can see that there is a large consecrations on the northern part of the city experience a net bicycle loss while the stations located in downtown experience a net bicycle gain. This partner appears to reverse during the evening. when several downtown stations experience a net bicycle loss and stations in the northerner part of the city regain bicycles.\nThis behavior suffer that people may be using bicycles as a means of transportation to commute downton in the morning and return to residential areas in the evening as we saw it in the previous graph.\nAnother observation is that I cannot identify a single station that clearly dominates the imbalance. Instead, the pattern appears to be distributed across several geographically concentrated groups of stations.\nThese findings suffer that Capital Bikeshare could benefit from monitoring bicycle availability in northern neighborhoods before the morning rush hour and downtown before the evening rush hour. To determine which stations consistently experience these imbalances, a more detailed analysis of daily bicycle movements is necessary.",
+    "crumbs": [
+      "Data Exploration",
+      "Project 1"
+    ]
   }
 ]
